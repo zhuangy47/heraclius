@@ -1,0 +1,117 @@
+# Docker Compose for Heraclius integration testing.
+# Spins up 1 coordinator cluster (4 nodes) + 1 shard cluster (4 nodes).
+#
+# Usage:
+#   cd test/docker
+#   ./run.sh
+#
+# The run.sh script handles config generation, building, and teardown.
+
+services:
+  coord-0-node-1:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: coord-0-node-1
+    volumes:
+      - ./configs/coord-0/node-1:/data
+    networks:
+      heraclius:
+        aliases:
+          - coord-0-node-1
+    ports:
+      - "9001:9000"
+
+  coord-0-node-2:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: coord-0-node-2
+    volumes:
+      - ./configs/coord-0/node-2:/data
+    networks:
+      heraclius:
+        aliases:
+          - coord-0-node-2
+    ports:
+      - "9002:9000"
+
+  coord-0-node-3:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: coord-0-node-3
+    volumes:
+      - ./configs/coord-0/node-3:/data
+    networks:
+      heraclius:
+        aliases:
+          - coord-0-node-3
+    ports:
+      - "9003:9000"
+
+  coord-0-node-4:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: coord-0-node-4
+    volumes:
+      - ./configs/coord-0/node-4:/data
+    networks:
+      heraclius:
+        aliases:
+          - coord-0-node-4
+    ports:
+      - "9004:9000"
+
+  shard-0-node-5:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: shard-0-node-5
+    volumes:
+      - ./configs/shard-0/node-5:/data
+    networks:
+      heraclius:
+        aliases:
+          - shard-0-node-5
+
+  shard-0-node-6:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: shard-0-node-6
+    volumes:
+      - ./configs/shard-0/node-6:/data
+    networks:
+      heraclius:
+        aliases:
+          - shard-0-node-6
+
+  shard-0-node-7:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: shard-0-node-7
+    volumes:
+      - ./configs/shard-0/node-7:/data
+    networks:
+      heraclius:
+        aliases:
+          - shard-0-node-7
+
+  shard-0-node-8:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: shard-0-node-8
+    volumes:
+      - ./configs/shard-0/node-8:/data
+    networks:
+      heraclius:
+        aliases:
+          - shard-0-node-8
+
+networks:
+  heraclius:
+    driver: bridge

@@ -1,0 +1,19 @@
+[Unit]
+Description=etcd key-value store
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/etcd
+EnvironmentFile=/opt/etcd/etcd.env
+ExecStart=/opt/etcd/etcd
+Restart=on-failure
+RestartSec=2s
+LimitNOFILE=1048576
+StandardOutput=append:/var/log/etcd.log
+StandardError=append:/var/log/etcd.log
+
+[Install]
+WantedBy=multi-user.target

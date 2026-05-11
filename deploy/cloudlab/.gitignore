@@ -1,0 +1,5 @@
+# Generated keys and configs contain ed25519/Noise PRIVATE keys.
+# Never commit them.
+configs/
+heraclius
+experiments/

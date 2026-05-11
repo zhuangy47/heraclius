@@ -1,0 +1,17 @@
+[Unit]
+Description=Heraclius BFT node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/heraclius
+ExecStart=/opt/heraclius/heraclius -config /opt/heraclius/config.json
+Restart=on-failure
+RestartSec=2s
+StandardOutput=append:/var/log/heraclius.log
+StandardError=append:/var/log/heraclius.log
+
+[Install]
+WantedBy=multi-user.target

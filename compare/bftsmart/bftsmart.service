@@ -1,0 +1,20 @@
+[Unit]
+Description=BFT-SMaRt MapServer replica
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/bftsmart/dist
+EnvironmentFile=/opt/bftsmart/replica.env
+Environment=JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+Environment=PATH=/usr/lib/jvm/java-11-openjdk-amd64/bin:/usr/bin:/bin
+ExecStart=/bin/bash /opt/bftsmart/dist/smartrun.sh bftsmart.demo.map.MapServer ${REPLICA_ID}
+Restart=on-failure
+RestartSec=2s
+StandardOutput=append:/var/log/bftsmart.log
+StandardError=append:/var/log/bftsmart.log
+
+[Install]
+WantedBy=multi-user.target

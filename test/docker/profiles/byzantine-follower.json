@@ -1,0 +1,7 @@
+{
+  "seed": 42,
+  "rules": [
+    { "type": "drop", "probability": 0.1, "msg_type": "BFTConsensus" },
+    { "type": "delay", "probability": 0.15, "msg_type": "BFTConsensus", "delay_min_ms": 10, "delay_max_ms": 30 }
+  ]
+}
